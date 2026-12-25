@@ -5,22 +5,22 @@
 %define		plugin	check_rbl
 Summary:	Nagios plugin to check if an server is blacklisted in RBL servers
 Name:		nagios-plugin-%{plugin}
-Version:	1.8.0
+Version:	1.8.1
 Release:	1
 License:	GPL v3
 Group:		Networking
 Source0:	https://github.com/matteocorti/check_rbl/releases/download/v%{version}/%{plugin}-%{version}.tar.gz
-# Source0-md5:	62881eb54ec758f41bcea231006e5e6d
+# Source0-md5:	a6c69545232ad282750fcc38f373db70
 Source1:	%{plugin}.cfg
 URL:		https://github.com/matteocorti/check_rbl/wiki
 BuildRequires:	perl-ExtUtils-MakeMaker >= 6.42
 BuildRequires:	rpm-perlprov >= 4.1-13
 BuildRequires:	sed >= 4.0
 %if %{with tests}
+BuildRequires:	perl-Capture-Tiny
 BuildRequires:	perl-Data-Validate-Domain
 BuildRequires:	perl-Data-Validate-IP
 BuildRequires:	perl-Monitoring-Plugin
-BuildRequires:	perl-Nagios-Plugin >= 0.31
 BuildRequires:	perl-Net-DNS
 BuildRequires:	perl-Net-IP
 BuildRequires:	perl-Readonly
@@ -54,7 +54,7 @@ rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT%{_sysconfdir}
 cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/%{plugin}.cfg
 
-install check_rbl.ini $RPM_BUILD_ROOT%{_sysconfdir}/%{plugin}.ini
+cp -p check_rbl.ini $RPM_BUILD_ROOT%{_sysconfdir}/%{plugin}.ini
 
 %{__rm} $RPM_BUILD_ROOT%{perl_archlib}/perllocal.pod
 %{__rm} $RPM_BUILD_ROOT%{perl_vendorarch}/auto/check_rbl/.packlist
